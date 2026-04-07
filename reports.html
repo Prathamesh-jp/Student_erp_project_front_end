@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body class="font-[Poppins] bg-gray-100 min-h-screen text-gray-800">
+
+    <!-- NAVBAR -->
+    <div class="bg-sky-500 text-white p-4 flex items-center justify-between shadow m-4 rounded-lg">
+
+        <div class="flex items-center">
+            <img class="size-8" src="./Images/threeLines.png">
+            <a href="Dashboard.html">
+                <h1 class="ml-4 text-lg font-semibold">Student ERP</h1>
+            </a>
+        </div>
+
+        <div class="flex items-center gap-5">
+            <img class="size-6 cursor-pointer" src="./Images/Notification.png">
+
+            <div class="relative group">
+                <img class="size-9 cursor-pointer" src="./Images/User_icon.png">
+
+                <div class="absolute right-0 mt-2 w-36 bg-white rounded-lg shadow hidden group-hover:block">
+                    <p class="px-4 py-2 text-sm hover:bg-sky-100 flex gap-2 items-center">
+                        <img class="size-4" src="./Images/Setting.png"> Settings
+                    </p>
+                    <p class="px-4 py-2 text-sm text-red-500 hover:bg-sky-100 flex gap-2 items-center">
+                        <img class="size-4" src="./Images/logout.png"> Logout
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="flex m-4 gap-4">
+
+        <!-- SIDEBAR -->
+        <div class="w-64 bg-white rounded-lg shadow p-4">
+
+            <h2 class="text-sm font-semibold mb-4 text-gray-500">ERP</h2>
+
+            <ul class="space-y-2 text-sm">
+
+                <li class="hover:bg-sky-100 rounded-lg">
+                    <a class="flex px-3 py-2 gap-3 items-center" href="courses_data_page.html">
+                        <img class="size-5" src="./Images/courses.png"> Courses
+                    </a>
+                </li>
+
+                <li class="hover:bg-sky-100 rounded-lg">
+                    <a class="flex px-3 py-2 gap-3 items-center" href="student_data_page.html">
+                        <img class="size-5" src="./Images/Student.png"> Students
+                    </a>
+                </li>
+
+                <li class="hover:bg-sky-100 rounded-lg">
+                    <a class="flex px-3 py-2 gap-3 items-center" href="attendance.html">
+                        <img class="size-5" src="./Images/Attendance.png"> Attendance
+                    </a>
+                </li>
+
+                <li class="hover:bg-sky-100 rounded-lg">
+                    <a class="flex px-3 py-2 gap-3 items-center" href="fees.html">
+                        <img class="size-5" src="./Images/Fees.png"> Fees
+                    </a>
+                </li>
+
+                <li class="hover:bg-sky-100 rounded-lg">
+                    <a class="flex px-3 py-2 gap-3 items-center" href="exam.html">
+                        <img class="size-5" src="./Images/Exam.png"> Exams
+                    </a>
+                </li>
+
+                <li class="bg-sky-100 rounded-lg">
+                    <a class="flex px-3 py-2 gap-3 items-center font-semibold text-sky-600" href="reports.html">
+                        <img class="size-5" src="./Images/reports.png"> Reports
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="flex-1">
+
+            <div class="bg-white p-6 rounded-lg shadow border-l-4 border-sky-500">
+
+                <!-- HEADER -->
+                <div class="flex justify-between items-center mb-4">
+
+                    <h2 class="text-lg font-semibold">Reports</h2>
+
+                    <div class="flex gap-3">
+
+                        <!-- SEARCH -->
+                        <input type="text" id="searchInput"
+                            placeholder="Search by name or ID..."
+                            class="px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+
+                        <!-- FEES FILTER -->
+                        <select id="feesFilter"
+                            class="px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none">
+                            <option value="">All Fees</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+
+                        <!-- RESULT FILTER -->
+                        <select id="resultFilter"
+                            class="px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none">
+                            <option value="">All Result</option>
+                            <option value="Pass">Pass</option>
+                            <option value="Fail">Fail</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- TABLE -->
+                <table class="w-full text-left text-sm border border-gray-200 rounded-lg overflow-hidden">
+
+                    <thead class="bg-sky-100 text-gray-700">
+                        <tr>
+                            <th class="p-3 border">ID</th>
+                            <th class="p-3 border">Name</th>
+                            <th class="p-3 border">Attendance</th>
+                            <th class="p-3 border">Fees</th>
+                            <th class="p-3 border">Marks</th>
+                            <th class="p-3 border">Result</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

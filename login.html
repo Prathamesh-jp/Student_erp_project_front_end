@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student ERP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body class="font-[Poppins] bg-gray-100 flex items-center justify-center h-screen">
+
+    <!-- LOGIN CARD -->
+    <div class="bg-white p-8 rounded-lg shadow-lg w-80 border-t-4 border-sky-500">
+
+        <h2 class="text-xl font-semibold text-center mb-6">Student ERP Login</h2>
+
+        <!-- USERNAME -->
+        <input type="text" id="username" placeholder="Username"
+            class="w-full mb-4 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400">
+
+        <!-- PASSWORD -->
+        <input type="password" id="password" placeholder="Password"
+            class="w-full mb-4 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400">
+
+        <!-- LOGIN BUTTON -->
+        <button onclick="login()" class="w-full bg-sky-500 hover:bg-sky-600 text-white py-2 rounded-lg">
+            Login
+        </button>
+
+        <!-- ERROR -->
+        <p id="errorMsg" class="text-red-500 text-sm mt-3 text-center hidden">
+            Invalid username or password
+        </p>
+
+    </div>
+
+    <script>
+        function login() {
+            const user = document.getElementById("username").value;
+            const pass = document.getElementById("password").value;
+
+            // TEMP LOGIN (you can change this)
+            if (user === "prathmeshmhettar@gmail.com" && pass === "1234") {
+
+                // Save login state
+                localStorage.setItem("isLoggedIn", "true");
+
+                // Redirect
+                window.location.href = "Dashboard.html";
+
+            } else {
+                document.getElementById("errorMsg").classList.remove("hidden");
+            }
+        }
+
+        if (localStorage.getItem("isLoggedIn") === "true") {
+            window.location.href = "Dashboard.html";
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
